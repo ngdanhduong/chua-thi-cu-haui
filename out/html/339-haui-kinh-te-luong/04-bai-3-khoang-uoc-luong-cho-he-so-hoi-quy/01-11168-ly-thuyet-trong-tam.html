@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8" />
+<title>Lý thuyết trọng tâm — HaUI - Kinh tế lượng</title>
+<style>body{max-width:860px;margin:2rem auto;padding:0 1rem;font:16px/1.6 system-ui,sans-serif;}img{max-width:100%;height:auto;}table{border-collapse:collapse;width:100%;}th,td{border:1px solid #ccc;padding:.4rem .6rem;}</style>
+</head>
+<body>
+<h1>Lý thuyết trọng tâm</h1>
+<p><small>HaUI - Kinh tế lượng / Bài 3: Khoảng ước lượng cho hệ số hồi quy</small></p>
+<article>
+<h2><strong>1. Khoảng ước lượng cho hệ số hồi quy (\(\beta_j, j = \overline{1, 3}\))</strong></h2> <ul> <li> <p><strong>Khoảng tin cậy đối xứng:</strong> (D&ugrave;ng khi b&agrave;i to&aacute;n y&ecirc;u cầu t&igrave;m khoảng tăng giảm biến thi&ecirc;n, thay đổi...)</p> <p>\(\hat{\beta}_j - se(\hat{\beta}_j) \cdot t_{\alpha/2}^{(n-k)} \leq \beta_j \leq \hat{\beta}_j + se(\hat{\beta}_j) \cdot t_{\alpha/2}^{(n-k)}\)</p> </li> <li> <p><strong>Khoảng tin cậy phải (KTC tối thiểu):</strong></p> <p>\(\hat{\beta}_j - se(\hat{\beta}_j) \cdot t_{\alpha}^{(n-k)} \leq \beta_j\)</p> </li> <li> <p><strong>Khoảng tin cậy tr&aacute;i (KTC tối đa):</strong></p> <p>\(\hat{\beta}_j + se(\hat{\beta}_j) \cdot t_{\alpha}^{(n-k)} \geq \beta_j\)</p> </li> </ul> <blockquote> <p><strong>Lưu &yacute; về dấu của \(\hat{\beta}_j\) khi x&eacute;t quan hệ:</strong></p> <ul> <li> <p>Nếu \(\hat{\beta}_j &gt; 0 \rightarrow\) Kiểm định (KTĐ) tr&aacute;i tương ứng với KTC tối thiểu (phải); KTĐ phải tương ứng với KTC tối đa (tr&aacute;i).</p> </li> <li> <p>Nếu \(\hat{\beta}_j &lt; 0 \rightarrow\) KTĐ phải tương ứng với KTC tối thiểu (phải); KTĐ tr&aacute;i tương ứng với KTC tối đa (tr&aacute;i).</p> </li> </ul> </blockquote> <hr /> <h2><strong>2. Khoảng ước lượng đối với phương sai sai số ngẫu nhi&ecirc;n (\(\sigma^2\))</strong></h2> <ul> <li> <p><strong>Khoảng tin cậy đối xứng:</strong></p> <p>\(\frac{\hat{\sigma}^2 \cdot (n-k)}{\chi_{\alpha/2}^{2(n-k)}} \leq \sigma^2 \leq \frac{\hat{\sigma}^2 \cdot (n-k)}{\chi_{1-\alpha/2}^{2(n-k)}}\)</p> </li> <li> <p><strong>Khoảng tin cậy phải (KTC tối thiểu):</strong></p> <p>\(\frac{\hat{\sigma}^2 \cdot (n-k)}{\chi_{\alpha}^{2(n-k)}} \leq \sigma^2\)</p> </li> <li> <p><strong>Khoảng tin cậy tr&aacute;i (KTC tối đa):</strong></p> <p>\(\sigma^2 \leq \frac{\hat{\sigma}^2 \cdot (n-k)}{\chi_{1-\alpha}^{2(n-k)}}\)</p> </li> </ul> <hr /> <p><strong>Ch&uacute; th&iacute;ch k&yacute; hiệu:</strong></p> <ul> <li> <p>\(se(\hat{\beta}_j)\): Sai số chuẩn của hệ số hồi quy ước lượng.</p> </li> <li> <p>\(t\): Ph&acirc;n phối Student với bậc tự do \((n-k)\).</p> </li> <li> <p>\(\chi^2\): Ph&acirc;n phối Khi-b&igrave;nh phương với bậc tự do \((n-k)\).</p> </li> <li> <p>\(n\): Số quan s&aacute;t; \(k\): Số hệ số trong m&ocirc; h&igrave;nh.</p> </li> </ul> <p> </p>
+</article>
+</body>
+</html>

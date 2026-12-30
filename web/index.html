@@ -1,0 +1,576 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chùa Thi Cử HaUI — Thắp Hương Cầu Qua Môn</title>
+  <meta name="description" content="Đi chùa thắp hương cầu qua môn và thỉnh ngay tài liệu ôn thi HaUI trực tiếp từ kho dữ liệu out/catalog.json." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Noto+Serif:ital,wght@0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="theme-sanctuary">
+  <!-- Ambient twilight particles (dust motes + petals) -->
+  <canvas id="ambient-canvas" aria-hidden="true"></canvas>
+
+  <!-- Top Sanctuary Header -->
+  <header class="topbar" id="topbar">
+    <div class="topbar-inner">
+      <button type="button" class="brand" id="btn-home" title="Về chính điện">
+        <span class="brand-seal" aria-hidden="true">靈</span>
+        <span class="brand-text">
+          <span class="brand-title">Chùa Thi Cử HaUI</span>
+          <span class="brand-sub" id="brand-sub">Đang nạp kho kinh...</span>
+        </span>
+      </button>
+
+      <div class="topbar-actions">
+        <button type="button" class="btn-ghost" id="btn-global-search" title="Tìm kiếm toàn bộ bài học (Ctrl+K)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle>
+            <path d="M21 21l-4.3-4.3"></path>
+          </svg>
+          <span class="hide-sm">Tìm trong kho</span>
+          <kbd class="hide-md">Ctrl K</kbd>
+        </button>
+
+        <button type="button" class="btn-ghost" id="btn-history" title="Sổ đi chùa và tiến độ ôn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+          </svg>
+          <span class="hide-sm">Sổ lễ</span>
+          <span class="pill-count" id="incense-total-badge">0</span>
+        </button>
+
+        <button type="button" class="btn-ghost icon-only" id="btn-reload-catalog" title="Tải lại out/catalog.json (nhận khóa mới ngay khi gộp)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M21 12a9 9 0 1 1-2.64-6.36"></path>
+            <polyline points="21 3 21 9 15 9"></polyline>
+          </svg>
+        </button>
+
+        <button type="button" class="btn-ghost icon-only" id="btn-sound" title="Bật/tắt tiếng chuông chùa" aria-pressed="true">
+          <svg id="icon-sound-on" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+          </svg>
+          <svg id="icon-sound-off" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" hidden aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <line x1="23" y1="9" x2="17" y2="15"></line>
+            <line x1="17" y1="9" x2="23" y2="15"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="app-main">
+    <!-- ==================== VIEW 1: TEMPLE ALTAR ==================== -->
+    <section id="view-temple" class="view view-temple is-active">
+      <!-- Pagoda Altar Stage -->
+      <div class="altar-stage">
+        <!-- Flanking Couplets (Câu đối) -->
+        <aside class="couplet couplet-left" aria-hidden="true">
+          <span>Tâm</span><span>thành</span><span>dâng</span><span>nén</span><span>hương</span><span>thơm</span>
+        </aside>
+        <aside class="couplet couplet-right" aria-hidden="true">
+          <span>Bút</span><span>chấm</span><span>thủ</span><span>khoa</span><span>môn</span><span>tủ</span>
+        </aside>
+
+        <!-- Pagoda Roof & Hanging Lanterns -->
+        <div class="pagoda-hero">
+          <svg class="roof-svg" viewBox="0 0 900 130" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+            <defs>
+              <linearGradient id="roofGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#3c261c" />
+                <stop offset="65%" stop-color="#22150f" />
+                <stop offset="100%" stop-color="#140c08" />
+              </linearGradient>
+              <linearGradient id="goldTrim" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#9e7429" />
+                <stop offset="50%" stop-color="#f2cf7e" />
+                <stop offset="100%" stop-color="#9e7429" />
+              </linearGradient>
+            </defs>
+            <!-- Curved ridge -->
+            <path d="M55,58 Q140,76 235,64 L450,24 L665,64 Q760,76 845,58 Q815,82 765,86 L740,126 L160,126 L135,86 Q85,82 55,58 Z" fill="url(#roofGrad)" stroke="url(#goldTrim)" stroke-width="2" />
+            <!-- Decorative eaves ridge -->
+            <path d="M40,56 Q140,76 235,62 L450,20 L665,62 Q760,76 860,56" fill="none" stroke="url(#goldTrim)" stroke-width="3.5" stroke-linecap="round" />
+            <!-- Pearl atop roof -->
+            <circle cx="450" cy="14" r="7" fill="#f0c869" />
+            <circle cx="450" cy="14" r="13" fill="none" stroke="#d8a94c" stroke-width="1.5" opacity="0.5" />
+            <!-- Subtle tile ribs -->
+            <g stroke="#5a3824" stroke-width="1.2" opacity="0.55">
+              <line x1="250" y1="62" x2="215" y2="124" />
+              <line x1="300" y1="53" x2="275" y2="124" />
+              <line x1="350" y1="43" x2="335" y2="124" />
+              <line x1="400" y1="34" x2="392" y2="124" />
+              <line x1="450" y1="24" x2="450" y2="124" />
+              <line x1="500" y1="34" x2="508" y2="124" />
+              <line x1="550" y1="43" x2="565" y2="124" />
+              <line x1="600" y1="53" x2="625" y2="124" />
+              <line x1="650" y1="62" x2="685" y2="124" />
+            </g>
+          </svg>
+
+          <!-- Hanging horizontal plaque (Hoành phi) -->
+          <div class="hoanh-phi">
+            <span>HỌC TÀI · THI ĐẬU · QUA MÔN</span>
+          </div>
+
+          <!-- Swaying lanterns -->
+          <div class="lantern lantern-left" aria-hidden="true">
+            <div class="lantern-cord"></div>
+            <div class="lantern-body"><span>福</span></div>
+            <div class="lantern-tassel"></div>
+          </div>
+          <div class="lantern lantern-right" aria-hidden="true">
+            <div class="lantern-cord"></div>
+            <div class="lantern-body"><span>智</span></div>
+            <div class="lantern-tassel"></div>
+          </div>
+        </div>
+
+        <!-- Live Title & Stats -->
+        <div class="hero-copy">
+          <h1>Thắp nén hương lành, thỉnh ngay đề tủ</h1>
+          <p class="hero-lead">
+            Chọn môn thi HaUI muốn cầu qua môn, dâng ba nén hương trước lư đồng rồi nhận trọn bộ lý thuyết, đề cương và đề thi các năm.
+          </p>
+          <div class="stats-bar" id="stats-bar">
+            <span class="stat-chip"><strong id="stat-courses">—</strong> môn đã mở</span>
+            <span class="stat-chip"><strong id="stat-lessons">—</strong> bài lý thuyết</span>
+            <span class="stat-chip"><strong id="stat-exercises">—</strong> bài trắc nghiệm</span>
+            <span class="stat-chip"><strong id="stat-assets">—</strong> sơ đồ &amp; ảnh</span>
+          </div>
+        </div>
+
+        <!-- Interactive Altar & Bronze Burner -->
+        <div class="altar-panel" id="altar-panel">
+          <div class="altar-glow" aria-hidden="true"></div>
+          <!-- Incense smoke canvas directly over the burner -->
+          <canvas id="smoke-canvas" aria-hidden="true"></canvas>
+
+          <!-- Selected offering readout -->
+          <div class="offering-plaque" id="offering-plaque">
+            <div class="offering-label">Sớ đang chuẩn bị dâng</div>
+            <div class="offering-course" id="offering-course-title">Chưa chọn môn — hãy chọn bên dưới hoặc xin quẻ ngẫu nhiên</div>
+            <div class="offering-meta" id="offering-course-meta"></div>
+          </div>
+
+          <!-- Handcrafted Bronze Burner + 3 Incense Sticks -->
+          <div class="burner-wrap" id="burner-wrap">
+            <div class="incense-sticks" id="incense-sticks" role="group" aria-label="Ba nén hương">
+              <button type="button" class="stick stick-1" data-stick="0" title="Bấm để châm nén thứ 1">
+                <span class="stick-ash"></span>
+                <span class="stick-ember"></span>
+                <span class="stick-body"></span>
+              </button>
+              <button type="button" class="stick stick-2" data-stick="1" title="Bấm để châm nén thứ 2">
+                <span class="stick-ash"></span>
+                <span class="stick-ember"></span>
+                <span class="stick-body"></span>
+              </button>
+              <button type="button" class="stick stick-3" data-stick="2" title="Bấm để châm nén thứ 3">
+                <span class="stick-ash"></span>
+                <span class="stick-ember"></span>
+                <span class="stick-body"></span>
+              </button>
+            </div>
+
+            <!-- Bronze lotus censer (Lư hương) -->
+            <svg class="burner-svg" viewBox="0 0 360 150" aria-hidden="true">
+              <defs>
+                <linearGradient id="bronzeBody" x1="0" y1="0" x2="1" y2="0.4">
+                  <stop offset="0%" stop-color="#4e3418" />
+                  <stop offset="28%" stop-color="#a87938" />
+                  <stop offset="52%" stop-color="#e1ba68" />
+                  <stop offset="76%" stop-color="#8b6028" />
+                  <stop offset="100%" stop-color="#3c2612" />
+                </linearGradient>
+                <linearGradient id="ashGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#a89882" />
+                  <stop offset="100%" stop-color="#5d5244" />
+                </linearGradient>
+                <radialGradient id="rimGlow" cx="50%" cy="40%" r="55%">
+                  <stop offset="0%" stop-color="#ffaa4c" stop-opacity="0.35" />
+                  <stop offset="100%" stop-color="#000" stop-opacity="0" />
+                </radialGradient>
+              </defs>
+              <!-- Ash mound -->
+              <ellipse cx="180" cy="36" rx="92" ry="18" fill="url(#ashGrad)" />
+              <ellipse cx="180" cy="36" rx="92" ry="18" fill="url(#rimGlow)" />
+              <!-- Handles (ears) -->
+              <path d="M84,46 C50,42 46,84 86,88" fill="none" stroke="url(#bronzeBody)" stroke-width="11" stroke-linecap="round" />
+              <path d="M276,46 C310,42 314,84 274,88" fill="none" stroke="url(#bronzeBody)" stroke-width="11" stroke-linecap="round" />
+              <!-- Legs -->
+              <path d="M116,108 L108,140 C108,144 126,144 128,139 L136,110 Z" fill="url(#bronzeBody)" />
+              <path d="M244,108 L252,140 C252,144 234,144 232,139 L224,110 Z" fill="url(#bronzeBody)" />
+              <path d="M170,114 L170,143 C170,147 190,147 190,143 L190,114 Z" fill="url(#bronzeBody)" />
+              <!-- Bowl body -->
+              <path d="M78,40 Q76,112 180,118 Q284,112 282,40 Z" fill="url(#bronzeBody)" stroke="#f1cf86" stroke-width="1.2" stroke-opacity="0.55" />
+              <!-- Rim lip -->
+              <ellipse cx="180" cy="40" rx="104" ry="14" fill="none" stroke="#f0c869" stroke-width="4" />
+              <ellipse cx="180" cy="40" rx="100" ry="11" fill="none" stroke="#5b3b18" stroke-width="1.5" />
+              <!-- Lotus band motif -->
+              <g fill="none" stroke="#472d12" stroke-width="1.6" opacity="0.72">
+                <path d="M108,76 Q126,56 144,76 Q126,96 108,76 Z" />
+                <path d="M144,78 Q162,56 180,78 Q162,100 144,78 Z" />
+                <path d="M180,78 Q198,56 216,78 Q198,100 180,78 Z" />
+                <path d="M216,76 Q234,56 252,76 Q234,96 216,76 Z" />
+              </g>
+              <!-- Center subtle glow disc -->
+              <circle cx="180" cy="78" r="10" fill="none" stroke="#f7d588" stroke-width="1.4" opacity="0.6" />
+              <!-- Wooden table top -->
+              <rect x="20" y="138" width="320" height="10" rx="4" fill="#2c170f" stroke="#7c5222" stroke-width="1" />
+            </svg>
+          </div>
+
+          <!-- Wish Input & Action Buttons -->
+          <div class="ritual-controls">
+            <label class="wish-field" for="wish-input">
+              <span>Lời khấn ngắn (tùy chọn)</span>
+              <input id="wish-input" type="text" maxlength="120" placeholder="Ví dụ: Cầu qua môn điểm A, không trúng câu lạ..." />
+            </label>
+
+            <div class="ritual-buttons">
+              <button type="button" class="btn-primary btn-incense" id="btn-light-incense">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12 2c.7 3.2 4.5 5.4 4.5 10.1a4.5 4.5 0 1 1-9 0c0-2.1 1.1-4 2.2-5.4.1 1.2.8 2.1 1.7 2.5C11.1 6.7 11.4 4.2 12 2z" />
+                </svg>
+                <span id="btn-light-label">Thắp hương &amp; Nhận tài liệu</span>
+              </button>
+
+              <button type="button" class="btn-secondary" id="btn-random-course">
+                Xin quẻ ngẫu nhiên
+              </button>
+
+              <button type="button" class="btn-link" id="btn-skip-ritual" hidden>
+                Bỏ qua nghi lễ, mở thẳng tài liệu →
+              </button>
+            </div>
+            <p class="ritual-status" id="ritual-status" role="status" aria-live="polite"></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Course Selection Grid (Offering Plaques) -->
+      <section class="courses-section" aria-labelledby="courses-heading">
+        <div class="section-head">
+          <div>
+            <h2 id="courses-heading">Chọn môn thi cần thỉnh tài liệu</h2>
+            <p class="section-sub" id="catalog-status-note">
+              Đọc trực tiếp từ <code>/out/catalog.json</code> — tự động nhận thêm khóa mới ngay khi gộp file.
+            </p>
+          </div>
+          <label class="search-box">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="11" cy="11" r="7"></circle>
+              <path d="M21 21l-4.3-4.3"></path>
+            </svg>
+            <input id="course-filter-input" type="search" placeholder="Lọc nhanh tên môn (vd: quan tri)..." />
+          </label>
+        </div>
+
+        <div class="course-grid" id="course-grid" role="list"></div>
+
+        <!-- Waiting courses collapsible panel (from courses_haui.json not yet in out/catalog.json) -->
+        <details class="pending-drawer" id="pending-drawer" hidden>
+          <summary id="pending-summary">Các môn HaUI đang chờ gộp vào kho</summary>
+          <div class="pending-body">
+            <p class="pending-hint">
+              Khi chạy <code>export_remaining_14.js</code> → <code>merge_exports.py</code> → <code>process_export.py --out out</code>, bấm nút tải lại ở góc phải trên (hoặc nhấn F5) là các môn dưới đây tự chuyển thành thẻ gỗ sáng sẵn sàng thắp hương.
+            </p>
+            <ul class="pending-grid" id="pending-list"></ul>
+          </div>
+        </details>
+      </section>
+    </section>
+
+    <!-- ==================== VIEW 2: STUDY SANCTUARY / READER ==================== -->
+    <section id="view-reader" class="view view-reader" hidden>
+      <div class="reader-layout">
+        <!-- Mobile sidebar backdrop -->
+        <div class="sidebar-backdrop" id="sidebar-backdrop" hidden></div>
+
+        <!-- Left Curriculum Sidebar -->
+        <aside class="reader-sidebar" id="reader-sidebar" aria-label="Mục lục khóa học">
+          <div class="sidebar-head">
+            <button type="button" class="btn-back-altar" id="btn-back-altar">
+              ← Về ban thờ thắp hương
+            </button>
+            <h2 class="sidebar-course-title" id="sidebar-course-title"></h2>
+            <div class="progress-wrap">
+              <div class="progress-bar"><span id="course-progress-fill"></span></div>
+              <span class="progress-text" id="course-progress-text">0/0 bài đã ôn</span>
+            </div>
+            <label class="sidebar-filter">
+              <input id="lesson-filter-input" type="search" placeholder="Lọc chương / đề thi..." />
+            </label>
+          </div>
+          <nav class="curriculum-tree" id="curriculum-tree"></nav>
+        </aside>
+
+        <!-- Main Parchment Reading Area -->
+        <div class="reader-content-wrap">
+          <div class="reader-toolbar">
+            <button type="button" class="btn-ghost show-mobile" id="btn-toggle-sidebar" aria-label="Mở danh sách chương">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <line x1="3" y1="6" x2="21" y2="6"></line>
+                <line x1="3" y1="12" x2="21" y2="12"></line>
+                <line x1="3" y1="18" x2="21" y2="18"></line>
+              </svg>
+              <span>Chương</span>
+            </button>
+
+            <div class="toolbar-crumb" id="toolbar-crumb"></div>
+
+            <div class="toolbar-controls">
+              <button type="button" class="btn-ghost btn-sm btn-fortune-toolbar" id="btn-draw-fortune" title="Lắc ống xăm bốc quẻ ôn lại bài này">
+                <span>Gieo quẻ</span>
+              </button>
+              <button type="button" class="btn-ghost btn-sm" id="btn-mark-done" title="Đánh dấu bài này đã ôn và tự bốc quẻ ôn lại">
+                <span id="mark-done-label">Đánh dấu đã ôn</span>
+              </button>
+              <button type="button" class="btn-ghost icon-only btn-sm" id="btn-font-dec" title="Giảm cỡ chữ">A-</button>
+              <button type="button" class="btn-ghost icon-only btn-sm" id="btn-font-inc" title="Tăng cỡ chữ">A+</button>
+              <button type="button" class="btn-ghost btn-sm" id="btn-paper-mode" title="Đổi nền Giấy Dó / Đêm">
+                <span id="paper-mode-label">Nền Đêm</span>
+              </button>
+              <button type="button" class="btn-ghost icon-only btn-sm" id="btn-print" title="In / Lưu PDF">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <polyline points="6 9 6 2 18 2 18 9"></polyline>
+                  <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+                  <rect x="6" y="14" width="12" height="8"></rect>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <article class="scroll-sheet paper-light" id="scroll-sheet">
+            <!-- Fortune / blessing banner for current course -->
+            <div class="blessing-strip" id="blessing-strip" hidden>
+              <span class="mini-seal">靈</span>
+              <div class="blessing-strip-body">
+                <strong id="blessing-strip-title"></strong>
+                <span id="blessing-strip-text"></span>
+              </div>
+              <button type="button" class="btn-link btn-sm" id="btn-view-fortune">Xem sớ</button>
+            </div>
+
+            <header class="lesson-header">
+              <div class="lesson-kicker" id="lesson-kicker"></div>
+              <h1 id="lesson-title"></h1>
+            </header>
+
+            <!-- Auto-generated mini ToC -->
+            <details class="lesson-toc" id="lesson-toc" hidden>
+              <summary>Mục lục nhanh trong bài</summary>
+              <ol id="lesson-toc-list"></ol>
+            </details>
+
+            <!-- Actual content HTML or exercise card -->
+            <div class="lesson-body" id="lesson-body"></div>
+
+            <footer class="lesson-nav">
+              <button type="button" class="btn-secondary" id="btn-prev-lesson">← Bài trước</button>
+              <button type="button" class="btn-primary" id="btn-next-lesson">Bài tiếp theo →</button>
+            </footer>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== MODAL: FORTUNE & BLESSED SCROLL (SỚ CẦU THI) ==================== -->
+  <div class="modal-backdrop" id="fortune-modal" hidden role="dialog" aria-modal="true" aria-labelledby="fortune-title">
+    <div class="fortune-scroll">
+      <button type="button" class="modal-close" id="btn-close-fortune" aria-label="Đóng">×</button>
+      <div class="fortune-border">
+        <div class="fortune-kicker" id="fortune-tier">QUẺ THƯỢNG THƯỢNG</div>
+        <h2 id="fortune-title">Lễ đã thành — Sớ tài liệu đã phê!</h2>
+        <div class="fortune-course" id="fortune-course"></div>
+        <blockquote class="fortune-verse" id="fortune-verse"></blockquote>
+        <div class="fortune-wish-box" id="fortune-wish-box" hidden>
+          <span class="label">Lời khấn của bạn:</span>
+          <p id="fortune-wish-text"></p>
+        </div>
+        <div class="fortune-tip-row">
+          <div class="fortune-tip">
+            <strong>Gợi ý ôn tập từ quẻ:</strong>
+            <span id="fortune-tip-text"></span>
+          </div>
+          <div class="red-seal" id="red-seal" aria-hidden="true">
+            <span>ĐẬU</span>
+            <span>MÔN</span>
+          </div>
+        </div>
+        <div class="fortune-actions">
+          <button type="button" class="btn-primary" id="btn-open-blessed-course">
+            Mở kho tài liệu môn này →
+          </button>
+          <button type="button" class="btn-secondary" id="btn-stay-altar">
+            Ở lại thắp tiếp
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: LESSON FORTUNE DRAW (GIEO QUẺ ÔN BÀI) ==================== -->
+  <div class="modal-backdrop" id="draw-modal" hidden role="dialog" aria-modal="true" aria-labelledby="draw-modal-title">
+    <div class="draw-dialog">
+      <button type="button" class="modal-close" id="btn-close-draw" aria-label="Đóng">×</button>
+
+      <div class="draw-head">
+        <div>
+          <span class="draw-kicker">GIEO QUẺ ÔN BÀI</span>
+          <h2 id="draw-modal-title">Lắc ống xăm — Rút câu hỏi nhớ bài</h2>
+        </div>
+        <div class="draw-streak-pill" id="draw-streak-pill">Chuỗi đúng: 0</div>
+      </div>
+
+      <!-- Bamboo cylinder shaking stage -->
+      <div class="shaker-stage" id="shaker-stage">
+        <div class="shaker-wrap" id="shaker-wrap" title="Bấm để lắc ống xăm lại">
+          <svg class="shaker-svg" viewBox="0 0 180 175" aria-hidden="true">
+            <defs>
+              <linearGradient id="tubeGrad" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#5c130d" />
+                <stop offset="28%" stop-color="#a82a1e" />
+                <stop offset="56%" stop-color="#c93a2b" />
+                <stop offset="82%" stop-color="#7c1911" />
+                <stop offset="100%" stop-color="#470e09" />
+              </linearGradient>
+              <linearGradient id="bambooStick" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#b88d4b" />
+                <stop offset="55%" stop-color="#f2d594" />
+                <stop offset="100%" stop-color="#9e7434" />
+              </linearGradient>
+            </defs>
+            <!-- Background sticks -->
+            <g class="sticks-cluster">
+              <rect x="64" y="28" width="9" height="72" rx="3" transform="rotate(-14 68 96)" fill="url(#bambooStick)" />
+              <rect x="64" y="28" width="9" height="14" rx="2" transform="rotate(-14 68 96)" fill="#a82419" />
+              <rect x="78" y="20" width="9" height="80" rx="3" transform="rotate(-6 82 96)" fill="url(#bambooStick)" />
+              <rect x="78" y="20" width="9" height="14" rx="2" transform="rotate(-6 82 96)" fill="#a82419" />
+              <rect x="94" y="22" width="9" height="78" rx="3" transform="rotate(6 98 96)" fill="url(#bambooStick)" />
+              <rect x="94" y="22" width="9" height="14" rx="2" transform="rotate(6 98 96)" fill="#a82419" />
+              <rect x="108" y="30" width="9" height="70" rx="3" transform="rotate(14 112 96)" fill="url(#bambooStick)" />
+              <rect x="108" y="30" width="9" height="14" rx="2" transform="rotate(14 112 96)" fill="#a82419" />
+            </g>
+            <!-- Chosen glowing stick that rises out -->
+            <g class="drawn-stick" id="drawn-stick">
+              <rect x="85" y="12" width="11" height="88" rx="3" fill="#fae1a0" stroke="#c98e2c" stroke-width="1" />
+              <rect x="85" y="12" width="11" height="18" rx="2" fill="#d93221" />
+              <text x="90.5" y="54" text-anchor="middle" font-size="8" font-weight="700" fill="#6b1a12" id="drawn-stick-num">#08</text>
+            </g>
+            <!-- Rim inside -->
+            <ellipse cx="90" cy="76" rx="44" ry="11" fill="#2d0c08" stroke="#dfaf55" stroke-width="2" />
+            <!-- Cylinder body -->
+            <path d="M46,76 L50,152 Q90,166 130,152 L134,76 Q90,89 46,76 Z" fill="url(#tubeGrad)" stroke="#dfaf55" stroke-width="1.5" />
+            <!-- Gold rings -->
+            <path d="M47,96 Q90,108 133,96" fill="none" stroke="#f0cd7e" stroke-width="2.5" opacity="0.85" />
+            <path d="M49,136 Q90,148 131,136" fill="none" stroke="#f0cd7e" stroke-width="2.5" opacity="0.85" />
+            <!-- Seal character -->
+            <circle cx="90" cy="117" r="15" fill="#4f0f09" stroke="#f0cd7e" stroke-width="1.5" />
+            <text x="90" y="123" text-anchor="middle" font-family="Noto Serif, serif" font-size="17" font-weight="700" fill="#f4d388">籤</text>
+          </svg>
+        </div>
+        <p class="shaker-hint" id="shaker-hint">Đang lắc ống xăm xin quẻ ôn tập...</p>
+      </div>
+
+      <!-- Revealed Fortune Card + Real Question -->
+      <div class="draw-card" id="draw-card" hidden>
+        <div class="draw-card-top">
+          <div class="draw-stick-badge" id="draw-stick-badge">Quẻ số #08</div>
+          <div class="draw-tier-badge" id="draw-tier-badge">Thượng Thượng · ĐẠI CÁT</div>
+          <div class="draw-qtype-badge" id="draw-qtype-badge">Trắc nghiệm</div>
+        </div>
+        <p class="draw-poetic-line" id="draw-poetic-line"></p>
+        <div class="draw-source-label" id="draw-source-label"></div>
+
+        <div class="draw-question-prompt" id="draw-question-prompt"></div>
+
+        <!-- Interactive answer zone -->
+        <div class="draw-options" id="draw-options"></div>
+
+        <!-- Flashcard reveal zone -->
+        <div class="draw-flashcard-box" id="draw-flashcard-box" hidden>
+          <button type="button" class="btn-secondary" id="btn-reveal-answer">Lật xem đáp án / gợi ý</button>
+          <div class="draw-reveal-body" id="draw-reveal-body" hidden>
+            <div class="draw-reveal-text" id="draw-reveal-text"></div>
+            <div class="draw-self-rate" id="draw-self-rate">
+              <button type="button" class="btn-rate is-good" id="btn-rate-good">Đã nhớ ✓</button>
+              <button type="button" class="btn-rate is-again" id="btn-rate-again">Cần ôn lại</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Feedback & real lesson excerpt -->
+        <div class="draw-feedback" id="draw-feedback" hidden>
+          <div class="draw-feedback-title" id="draw-feedback-title"></div>
+          <p class="draw-feedback-exp" id="draw-feedback-exp"></p>
+          <div class="draw-excerpt" id="draw-excerpt"></div>
+        </div>
+
+        <div class="draw-footer">
+          <span class="draw-pool-note" id="draw-pool-note"></span>
+          <div class="draw-footer-actions">
+            <button type="button" class="btn-secondary" id="btn-draw-another">Lắc rút quẻ khác</button>
+            <button type="button" class="btn-primary" id="btn-draw-next-lesson">Bài tiếp theo →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: GLOBAL SEARCH (Ctrl+K) ==================== -->
+  <div class="modal-backdrop" id="search-modal" hidden role="dialog" aria-modal="true" aria-label="Tìm kiếm toàn bộ kho tài liệu">
+    <div class="search-dialog">
+      <div class="search-dialog-head">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"></circle>
+          <path d="M21 21l-4.3-4.3"></path>
+        </svg>
+        <input id="global-search-input" type="search" placeholder="Tìm mọi khái niệm, đề thi, chương học (không cần dấu)..." />
+        <button type="button" class="modal-close inline" id="btn-close-search" aria-label="Đóng">×</button>
+      </div>
+      <div class="search-dialog-meta" id="global-search-meta">Nhập từ khóa để tìm trong toàn bộ các môn đã mở.</div>
+      <ul class="search-results" id="global-search-results"></ul>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: HISTORY / SỔ ĐI CHÙA ==================== -->
+  <div class="modal-backdrop" id="history-modal" hidden role="dialog" aria-modal="true" aria-labelledby="history-title">
+    <div class="history-dialog">
+      <div class="history-head">
+        <h2 id="history-title">Sổ đi chùa &amp; Tiến độ ôn</h2>
+        <button type="button" class="modal-close inline" id="btn-close-history" aria-label="Đóng">×</button>
+      </div>
+      <div class="history-stats" id="history-stats"></div>
+      <div class="history-list" id="history-list"></div>
+      <div class="history-foot">
+        <button type="button" class="btn-link danger" id="btn-clear-history">Xóa lịch sử trên máy này</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== LIGHTBOX ==================== -->
+  <div class="modal-backdrop lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Phóng to hình ảnh">
+    <button type="button" class="modal-close" id="btn-close-lightbox" aria-label="Đóng">×</button>
+    <button type="button" class="lb-nav lb-prev" id="btn-lb-prev" aria-label="Ảnh trước">‹</button>
+    <img id="lightbox-img" alt="" />
+    <button type="button" class="lb-nav lb-next" id="btn-lb-next" aria-label="Ảnh tiếp">›</button>
+    <div class="lb-caption" id="lightbox-caption"></div>
+  </div>
+
+  <!-- Toast notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+{
+  "source": "https://www.onthiez.com/khoa-hoc?category_id=324",
+  "category_id": 324,
+  "category_name": "HAUI - Trường Đại học Công nghiệp Hà Nội",
+  "observed_at": "2026-12-29",
+  "notes": "Verified from live DOM on https://www.onthiez.com/khoa-hoc?category_id=324. All 20 courses showed 40,000d discounted 100% to 0d / 150 days. Note that courses 279 and 278 share the slug haui-kinh-te-vi-mo, so always key paths by course_id.",
+  "courses": [
+    { "id": 340, "slug": "haui-quan-tri-hoc", "title": "HaUI - Quản trị học", "url": "https://www.onthiez.com/khoa-hoc/haui-quan-tri-hoc.340" },
+    { "id": 339, "slug": "haui-kinh-te-luong", "title": "HaUI - Kinh tế lượng", "url": "https://www.onthiez.com/khoa-hoc/haui-kinh-te-luong.339" },
+    { "id": 338, "slug": "haui-thi-truong-chung-khoan", "title": "HaUI - Thị trường chứng khoán", "url": "https://www.onthiez.com/khoa-hoc/haui-thi-truong-chung-khoan.338" },
+    { "id": 337, "slug": "haui-phuong-phap-nghien-cuu-khoa-hoc", "title": "HaUI - Phương pháp nghiên cứu khoa học", "url": "https://www.onthiez.com/khoa-hoc/haui-phuong-phap-nghien-cuu-khoa-hoc.337" },
+    { "id": 336, "slug": "haui-ly-thuyet-tai-chinh-tien-te", "title": "HaUI - Lý thuyết tài chính tiền tệ", "url": "https://www.onthiez.com/khoa-hoc/haui-ly-thuyet-tai-chinh-tien-te.336" },
+    { "id": 291, "slug": "haui-quan-tri-chien-luoc", "title": "HaUI - Quản trị chiến lược", "url": "https://www.onthiez.com/khoa-hoc/haui-quan-tri-chien-luoc.291" },
+    { "id": 290, "slug": "haui-nguyen-ly-ke-toan", "title": "HaUI - Nguyên lý kế toán", "url": "https://www.onthiez.com/khoa-hoc/haui-nguyen-ly-ke-toan.290" },
+    { "id": 289, "slug": "haui-quan-tri-nhan-luc", "title": "HaUI - Quản trị nhân lực", "url": "https://www.onthiez.com/khoa-hoc/haui-quan-tri-nhan-luc.289" },
+    { "id": 288, "slug": "haui-quan-ly-du-an-dau-tu", "title": "HaUI - Quản lý dự án đầu tư", "url": "https://www.onthiez.com/khoa-hoc/haui-quan-ly-du-an-dau-tu.288" },
+    { "id": 287, "slug": "haui-luat-kinh-te", "title": "HaUI - Luật kinh tế", "url": "https://www.onthiez.com/khoa-hoc/haui-luat-kinh-te.287" },
+    { "id": 285, "slug": "haui-giai-tich", "title": "HaUI - Giải tích", "url": "https://www.onthiez.com/khoa-hoc/haui-giai-tich.285" },
+    { "id": 280, "slug": "haui-marketing-can-ban", "title": "HaUI - Marketing căn bản", "url": "https://www.onthiez.com/khoa-hoc/haui-marketing-can-ban.280" },
+    { "id": 279, "slug": "haui-kinh-te-vi-mo", "title": "HaUI - Kinh tế vĩ mô", "url": "https://www.onthiez.com/khoa-hoc/haui-kinh-te-vi-mo.279" },
+    { "id": 278, "slug": "haui-kinh-te-vi-mo", "title": "HaUI - Kinh tế vi mô", "url": "https://www.onthiez.com/khoa-hoc/haui-kinh-te-vi-mo.278" },
+    { "id": 210, "slug": "haui-lich-su-dang-cong-san-viet-nam", "title": "HaUI - Lịch sử Đảng cộng sản Việt Nam", "url": "https://www.onthiez.com/khoa-hoc/haui-lich-su-dang-cong-san-viet-nam.210" },
+    { "id": 209, "slug": "haui-chu-nghia-xa-hoi-khoa-hoc", "title": "HaUI - Chủ nghĩa xã hội khoa học", "url": "https://www.onthiez.com/khoa-hoc/haui-chu-nghia-xa-hoi-khoa-hoc.209" },
+    { "id": 208, "slug": "haui-tu-tuong-ho-chi-minh", "title": "HaUI - Tư tưởng Hồ Chí Minh", "url": "https://www.onthiez.com/khoa-hoc/haui-tu-tuong-ho-chi-minh.208" },
+    { "id": 206, "slug": "haui-triet-hoc-mac-lenin", "title": "HaUI - Triết học Mác Lênin", "url": "https://www.onthiez.com/khoa-hoc/haui-triet-hoc-mac-lenin.206" },
+    { "id": 205, "slug": "haui-kinh-te-chinh-tri-mac-lenin", "title": "HaUI - Kinh tế chính trị Mác Lênin", "url": "https://www.onthiez.com/khoa-hoc/haui-kinh-te-chinh-tri-mac-lenin.205" },
+    { "id": 204, "slug": "haui-phap-luat-dai-cuong", "title": "HaUI - Pháp luật đại cương", "url": "https://www.onthiez.com/khoa-hoc/haui-phap-luat-dai-cuong.204" }
+  ]
+}

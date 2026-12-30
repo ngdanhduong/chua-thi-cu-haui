@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+*.tmp
+.DS_Store
+Thumbs.db
+
+# Intermediate raw export snapshots (normalized dataset lives in out/)
+raw_*.json

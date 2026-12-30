@@ -1,0 +1,33 @@
+{
+  "input_file": "C:\\Users\\ADMIN\\.gemini\\antigravity\\scratch\\onthiez-haui\\raw_haui_all_20.json",
+  "source": "https://www.onthiez.com/khoa-hoc?category_id=324",
+  "exported_at": "2026-12-30T15:43:00+07:00",
+  "export_status": "completed",
+  "export_stopped_reason": null,
+  "courses_total": 20,
+  "courses_ok": 20,
+  "courses_non_ok": [],
+  "sections_total": 243,
+  "theory_lessons_total": 396,
+  "theory_empty": [
+    {
+      "course_id": 208,
+      "section_id": 5700,
+      "lesson_id": 16562,
+      "title": "Tự luận từ đề thi thật (update 2026)"
+    }
+  ],
+  "exercises_total": 127,
+  "total_html_chars": 5045081,
+  "assets_referenced": 419,
+  "assets_downloaded": 334,
+  "assets_cached": 84,
+  "assets_failed": [
+    {
+      "course_id": 204,
+      "lesson_id": 10575,
+      "url": "https://www.onthiez.com/1",
+      "reason": "http_404"
+    }
+  ]
+}
